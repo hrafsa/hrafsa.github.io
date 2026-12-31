@@ -1,5 +1,21 @@
 export const projects = [
   {
+    title: "Minta Katak",
+    description: "A website for an Indonesian ticket service that helps fans get tickets to concerts and events.",
+    url: "https://www.mintakatak.my.id/",
+    image: "/images/mintakatak.png",
+    alt: "Minta Katak homepage with a green frog mascot and a guide to the ticket service",
+    width: 1920, height: 1080,
+  },
+  {
+    title: "SIPRO Sarinah",
+    description: "Sarinah’s procurement portal where businesses can register as vendors and find procurement announcements.",
+    url: "https://sipro.sarinah.com/",
+    image: "/images/sipro-sarinah.png",
+    alt: "SIPRO homepage with Sarinah’s building and links to vendor registration and announcements",
+    width: 1920, height: 1080,
+  },
+  {
     title: "MLBB Draft",
     description: "Plan your Mobile Legends team and explore hero matchups before your next game.",
     url: "https://mlbb-drafting.vercel.app/",

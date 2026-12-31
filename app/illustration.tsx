@@ -5,7 +5,7 @@ import { motion, useReducedMotion } from "motion/react";
 export function Desk() {
   const still = useReducedMotion();
   return (
-    <svg className="desk" role="img" aria-label="hrafsa working at a laptop with a curious black cat and a cup of coffee" data-mascot="watch" viewBox="0 0 560 422" fill="#141414" strokeLinecap="round" strokeLinejoin="round">
+    <motion.svg initial={{ y: 16, opacity: .76 }} animate={{ y: 0, opacity: 1 }} className="desk reveal" role="img" aria-label="hrafsa working at a laptop with a curious black cat and a cup of coffee" data-mascot="watch" viewBox="0 0 560 422" fill="#141414" strokeLinecap="round" strokeLinejoin="round">
       {/* The desk and curled sleeve */}
       <path d="M9 383Q245 380 550 383" stroke="#141414" strokeWidth="3.5"/>
       <path d="M81 376C64 355 87 284 125 252Q151 230 184 222L237 223Q311 232 344 330L358 381H99Z"/>
@@ -51,10 +51,10 @@ export function Desk() {
       <motion.path d="M59 312c-17-13 12-14-1-32m14 30c-7-9 9-11 3-21" fill="none" stroke="#141414" strokeWidth="2.6"
         animate={still ? undefined : { y: [0,-4,0] }} transition={{duration: 4, repeat: Infinity}}/>
       <g transform="translate(407 243) scale(.94)">
-        <use href="./poses.svg#pose-watch"/>
+        <use href="#pose-watch"/>
         <g transform="translate(72 62) rotate(-7)">
           <motion.g animate={still ? undefined : { scaleY: [1,1,.06,1,1] }} transition={{duration: 5, times:[0,.67,.69,.71,1], repeat: Infinity}}>
-            <use href="./poses.svg#hr-eyes"/>
+            <use href="#hr-eyes"/>
           </motion.g>
         </g>
       </g>
@@ -66,17 +66,44 @@ export function Desk() {
       </g>
       <g stroke="#1675eb" strokeWidth="4.5" fill="none">
         <path d="M42 133l-22-4m24-12L24 99m34 7-6-22M501 251l12-18m1 27 20-7"/>
-        <path d="M465 147q1 21 22 24-21 3-24 25-2-21-22-25 20-3 24-24Z" fill="#1675eb"/>
+        <motion.path whileHover={{rotate: 90}} d="M465 147q1 21 22 24-21 3-24 25-2-21-22-25 20-3 24-24Z" fill="#1675eb"/>
       </g>
-    </svg>
+    </motion.svg>
   );
 }
 
 export function Cat({ nap = false }: { nap?: boolean }) {
+  const still = useReducedMotion();
+  if (!nap) {
+    return (
+      <svg className="cat" viewBox="0 0 160 160" aria-hidden="true" data-mascot="curious" fill="#141414">
+        <use href="#hr-curious-body"/>
+        <g transform="translate(75 90) rotate(-24) translate(0 -24)">
+          <use href="#hr-head"/>
+          <motion.g animate={still ? undefined : { scaleY: [1, 1, .06, 1, 1] }}
+            transition={{ duration: 4.6, times: [0, .68, .7, .72, 1], repeat: Infinity }}>
+            <use href="#hr-curious-eyes"/>
+          </motion.g>
+        </g>
+      </svg>
+    );
+  }
   return (
-    <svg className="cat" viewBox={nap ? "320 44 160 116" : "160 0 160 160"} aria-hidden="true" data-mascot={nap ? "nap" : "reach"}>
-      <use href={nap ? "./poses.svg#pose-nap" : "./poses.svg#pose-reach"}/>
-      {nap && <path d="M359 54h10l-11 10h10m9-22h14l-15 14h14" stroke="#1675eb" strokeWidth="3" strokeLinejoin="round" strokeLinecap="round" fill="none"/>}
+    <svg className="cat" viewBox="0 30 160 128" aria-hidden="true" data-mascot="nap">
+      <ellipse fill="#e6e6e6" cx="80" cy="147" rx="76" ry="4"/>
+      <motion.g style={{ originY: "100%" }}
+        whileInView={still ? undefined : { scaleY: [1, 1.055, 1] }}
+        transition={{ duration: 3.6, repeat: Infinity, ease: "easeInOut" }}>
+        <use href="#hr-back"/>
+      </motion.g>
+      <use href="#hr-rest"/>
+      <g stroke="#1675eb" strokeWidth="2.8" strokeLinejoin="round" strokeLinecap="round" fill="none">
+        {["M31 61h8l-8 9h8", "M43 42h12L43 55h12"].map((d, i) => (
+          <motion.path key={d} d={d}
+            whileInView={still ? undefined : { y: [0, -5, 0], opacity: [1, .42, 1] }}
+            transition={{ duration: 3.6, delay: i * .4, repeat: Infinity, ease: "easeInOut" }}/>
+        ))}
+      </g>
     </svg>
   );
 }
