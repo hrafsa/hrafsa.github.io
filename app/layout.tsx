@@ -11,9 +11,6 @@ const figtree = localFont({
   preload: true,
 });
 
-// Include the trusted local sprite in the static HTML, ready for the first paint.
-const poses = readFileSync("public/poses.svg", "utf8");
-
 export const metadata: Metadata = {
   title: "hrafsa — Developer",
   description: "I’m hrafsa, a developer who builds websites and apps. Take a look at my projects and get in touch.",
@@ -21,6 +18,8 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
+  // Read on render so dev requests and static exports use the current sprite.
+  const poses = readFileSync("public/poses.svg", "utf8");
   return (
     <html lang="en" data-scroll-behavior="smooth" className={figtree.variable}>
       <body>
