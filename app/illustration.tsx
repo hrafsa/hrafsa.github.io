@@ -90,7 +90,6 @@ export function Cat({ nap = false }: { nap?: boolean }) {
   }
   return (
     <svg className="cat" viewBox="0 30 160 128" aria-hidden="true" data-mascot="nap">
-      <ellipse fill="#e6e6e6" cx="80" cy="147" rx="76" ry="4"/>
       <motion.g style={{ originY: "100%" }}
         whileInView={still ? undefined : { scaleY: [1, 1.055, 1] }}
         transition={{ duration: 3.6, repeat: Infinity, ease: "easeInOut" }}>

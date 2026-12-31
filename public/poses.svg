@@ -64,7 +64,6 @@
    </g>
   </g>
   <g id="pose-nap" transform="translate(320)" fill="#141414">
-   <ellipse fill="#ddd" cx="80" cy="147" rx="76" ry="4"/>
    <use href="#hr-back"/>
    <use href="#hr-rest"/>
   </g>
