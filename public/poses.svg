@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 160" role="img" aria-label="A curious black cat watching, reaching and napping">
+ <defs>
+  <g id="hr-head">
+   <path d="M-45 4Q-49-13-45-43Q-44-49-38-45L-16-29Q0-33 17-29L39-46Q44-49 44-42L45-1C46 18 30 31 0 31S-44 20-45 4"/>
+   <path fill="#424242" d="M-40-35l13 10-13 5zM38-35l-12 10 12 5z"/>
+   <path stroke="white" stroke-width="2.5" stroke-linecap="round" fill="none" d="M-32-14q6-7 14-8M-4 8Q0 14 4 8M0 10v4"/>
+   <path stroke="#141414" stroke-width="2.8" stroke-linecap="round" d="M-37 8l-20-5m21 11-18 4M38 8l19-6m-20 12 19 4"/>
+  </g>
+  <g id="hr-eyes" fill="white">
+   <ellipse cx="-19" rx="9" ry="11"/><ellipse cx="18" rx="9" ry="11"/>
+   <g fill="#101010"><ellipse cx="-22" cy="-1" rx="4.5" ry="7"/><ellipse cx="15" cy="-1" rx="4.5" ry="7"/></g>
+  </g>
+  <path id="hr-body" d="M-38 0C-43 21-59 77-27 80H33C59 80 41 16 33 0Z"/>
+  <g id="hr-paw">
+   <path d="M-12 0C-12-14 12-15 12 0Q12 7 0 7T-12 0Z"/>
+   <path d="M-4 6V1M2 6V1" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round"/>
+  </g>
+  <path id="hr-tail" fill="none" stroke="#141414" stroke-width="12" stroke-linecap="round" d="M103 141Q153 148 147 112C144 94 125 100 134 83"/>
+ </defs>
+ <g fill="#141414">
+  <g id="pose-watch" fill="#141414">
+   <ellipse fill="#ddd" cx="81" cy="149" rx="60" ry="4"/>
+   <use href="#hr-tail"/><use href="#hr-body" transform="translate(78 66) skewX(5)"/>
+   <path d="M62 107q2 22-1 32m33-30q-3 18 0 31" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/>
+   <use href="#hr-paw" x="68" y="143"/><use href="#hr-paw" x="86" y="143"/>
+   <use href="#hr-head" transform="translate(72 62) rotate(-7)"/>
+  </g>
+  <g id="pose-reach" transform="translate(160)" fill="#141414">
+   <use href="#hr-tail"/><use href="#hr-body" transform="translate(71 75) skewX(13) scale(1 .9)"/>
+   <g transform="translate(67 65) rotate(10)"><use href="#hr-head"/><use href="#hr-eyes"/></g>
+   <path d="M61 99Q28 138 17 95" stroke="#141414" stroke-width="17" fill="none"/>
+   <use href="#hr-paw" x="17" y="92"/><use href="#hr-paw" x="75" y="143"/>
+  </g>
+  <g id="pose-nap" transform="translate(320)" fill="#141414">
+   <ellipse fill="#ddd" cx="80" cy="147" rx="76" ry="4"/>
+   <use href="#hr-body" transform="translate(75 147) scale(1.55 -.88)"/>
+   <path d="M122 106Q172 138 103 142" stroke="#141414" stroke-width="15" fill="none" stroke-linecap="round"/>
+   <g transform="translate(57 119) rotate(-8) scale(.94 .81)">
+    <use href="#hr-head"/>
+    <path d="M-27 1q8 10 16 0M11 1q8 10 16 0" fill="none" stroke="white" stroke-width="3" stroke-linecap="round"/>
+   </g>
+   <use href="#hr-paw" x="83" y="142"/><use href="#hr-paw" x="60" y="143"/>
+  </g>
+ </g>
+ <use href="#hr-eyes" transform="translate(72 62) rotate(-7)"/>
+</svg>
