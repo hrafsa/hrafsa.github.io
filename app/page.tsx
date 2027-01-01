@@ -3,7 +3,7 @@
 import useEmblaCarousel from "embla-carousel-react";
 import Image from "next/image";
 import { Fragment, useCallback, useEffect, useRef, useState } from "react";
-import { AnimatePresence, MotionConfig, motion, stagger, useScroll, useTransform, type Variants } from "motion/react";
+import { AnimatePresence, MotionConfig, motion, stagger, useReducedMotion, useScroll, useTransform, type Variants } from "motion/react";
 import { projects } from "../lib/projects";
 import { Cat, Desk } from "./illustration";
 
@@ -69,6 +69,7 @@ function Arrow() {
 }
 
 function Contact() {
+  const reduced = useReducedMotion();
   const [copied, setCopied] = useState(false);
   useEffect(() => {
     if (!copied) return;
@@ -92,13 +93,19 @@ function Contact() {
       <motion.p variants={rise} className="availability reveal">Open to new opportunities.</motion.p>
       <motion.div className="email reveal" variants={rise}>
         <a href={"mailto:" + email}>{email}</a>
-        <button onClick={copy} aria-label="Copy email address">
-          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-            {copied ? <motion.path initial={{pathLength:0}} animate={{pathLength:1}} d="M4 12l5 5L20 6"/> :
-              <><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></>}
+        <button type="button" onClick={copy} aria-label="Copy email address">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <motion.g initial={false} animate={{ opacity: copied ? 0 : 1 }}
+              transition={reduced ? { duration: 0 } : { duration: .13, delay: copied ? 0 : .1 }}>
+              <rect x="8" y="8" width="13" height="13" rx="2"/>
+              <path d="M15 5V3H3v12h2"/>
+            </motion.g>
+            <motion.path d="M4 12l5 5L20 6" initial={false}
+              animate={{ pathLength: copied ? 1 : 0, opacity: copied ? 1 : 0 }}
+              transition={reduced ? { duration: 0 } : { duration: copied ? .3 : .12, delay: copied ? .1 : 0, ease: "easeOut" }}/>
           </svg>
-          <span role="status">{copied ? "Copied!" : ""}</span>
         </button>
+        <span className="sr-only" role="status">{copied ? "Email copied" : ""}</span>
       </motion.div>
     </motion.section>
   );
@@ -106,11 +113,75 @@ function Contact() {
 
 // The loop needs a neighbour on each side, even with just two projects.
 const slides = projects.length === 2 ? [...projects, ...projects] : projects;
+const previewRatio = Math.min(...projects.map(p => p.width / p.height));
+
+function ProjectPreview({ current }: { current: number }) {
+  const project = projects[current];
+  const reduced = useReducedMotion();
+  return (
+    <div className="preview-window">
+      {/* Embla handles swipe and loop on a separate track, never translating the artwork. */}
+      <div className="project-track" aria-hidden="true">
+        {slides.map((_, index) => <div key={index}/>)}
+      </div>
+      <div className="preview-slot" style={{ aspectRatio: previewRatio }}>
+        <motion.a className="preview" href={project.url} tabIndex={-1}
+          aria-label={"Open " + project.title} initial={false}
+          animate={{ paddingBottom: (100 * project.height / project.width) + "%" }}
+          transition={reduced ? { duration: 0 } : { ...transition, duration: .45 }}>
+          {projects.map((item, index) => {
+            const active = index === current;
+            return (
+              <motion.span key={item.image} aria-hidden={!active} initial={false}
+                animate={{ opacity: active ? 1 : 0, filter: active ? "blur(0px)" : "blur(3px)" }}
+                transition={reduced ? { duration: 0 } : active
+                  ? { ...transition, delay: .08, duration: .37 }
+                  : { duration: .2, ease: "easeIn" }}>
+                <Image src={item.image} alt={item.alt} draggable={false}
+                  width={item.width} height={item.height}/>
+              </motion.span>
+            );
+          })}
+        </motion.a>
+      </div>
+    </div>
+  );
+}
 
 const digit: Variants = {
   enter: (direction: number) => ({ y: direction * 100 + "%" }),
   exit: (direction: number) => ({ y: direction * -100 + "%" }),
 };
+
+function ProjectTitle({ title }: { title: string }) {
+  const reduced = useReducedMotion();
+  // Match repeated letters by occurrence so each keeps its own position history.
+  const letters = Array.from(title);
+  return (
+    <h3 className="project-title">
+      <span className="sr-only">{title}</span>
+      <span className="glyphs" aria-hidden="true">
+        <AnimatePresence mode="popLayout" initial={false}>
+          {letters.map((letter, index) => {
+            const occurrence = letters.slice(0, index).filter(c => c === letter).length;
+            return (
+              <motion.span key={letter + occurrence} layout={reduced ? false : "position"}
+                initial={reduced ? false : { y: "115%", filter: "blur(2px)" }}
+                animate={{ y: "0%", filter: "blur(0px)" }}
+                exit={{ y: "-115%", filter: "blur(2px)", transition: { duration: reduced ? 0 : .22, ease: [.4, 0, .8, .4] } }}
+                transition={reduced ? { duration: 0 } : {
+                  layout: { type: "spring", stiffness: 315, damping: 34 },
+                  default: { ...transition, duration: .44, delay: .08 + Math.min(index, 12) * .021 },
+                }}>
+                {letter === " " ? "\u00a0" : letter}
+              </motion.span>
+            );
+          })}
+        </AnimatePresence>
+      </span>
+    </h3>
+  );
+}
 
 function Work() {
   const section = useRef<HTMLElement>(null);
@@ -120,6 +191,7 @@ function Work() {
   });
   const entryY = useTransform(scrollYProgress, [0, .65, 1], [42, 8, 0]);
   const [viewport, carousel] = useEmblaCarousel({
+    container: ".project-track",
     align: "start",
     loop: projects.length > 1,
     duration: 29,
@@ -127,6 +199,7 @@ function Work() {
   });
   const [{ selected, direction }, setSlide] = useState({ selected: 0, direction: 1 });
   const current = selected % projects.length;
+  const project = projects[current];
 
   useEffect(() => {
     if (!carousel) return;
@@ -241,26 +314,27 @@ function Work() {
       )}
       <motion.div id="projects" className="reveal" style={{ y: entryY }} ref={viewport} tabIndex={projects.length > 1 ? 0 : -1}
         role="group" aria-label="Projects">
-        <div className="project-track">
-          {slides.map((project, index) => (
-            <article inert={index !== selected} key={index}>
-              <motion.div className="details" variants={group}
-                initial="hidden" whileInView="visible" viewport={{ amount: .08 }}>
-                <h3 className="project-title">
-                  <Lettering text={project.title} interval={.045}/>
-                </h3>
-                <motion.p variants={rise} className="reveal">{project.description}</motion.p>
-                <motion.div className="actions reveal" variants={rise}>
-                  <a className="link" href={project.url}>Open project <Arrow/></a>
-                  {project.source && <a href={project.source}>View source</a>}
-                </motion.div>
-              </motion.div>
-              <a className="preview" href={project.url} tabIndex={-1} aria-label={"Open " + project.title}>
-                <Image src={project.image} alt={project.alt} loading={index < 2 ? "eager" : "lazy"} width={project.width} height={project.height}/>
-              </a>
-            </article>
-          ))}
+        <div className="details">
+          <ProjectTitle title={project.title}/>
+          <div className="descriptions">
+            {projects.map((item, index) => (
+              <motion.p key={item.url} inert={index !== current} initial={false}
+                animate={index === current ? { opacity: 1, y: 0 } : { opacity: 0, y: 18 }}
+                transition={index === current ? { ...transition, duration: .44, delay: .16 } : { duration: .12, y: { delay: .12, duration: 0 } }}>
+                {item.description}
+              </motion.p>
+            ))}
+          </div>
+          <div className="actions">
+            <a className="link" href={project.url}>Open project <Arrow/></a>
+            <AnimatePresence initial={false}>
+              {project.source && <motion.a href={project.source} initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }} exit={{ opacity: 0, pointerEvents: "none" }}
+                transition={{ duration: .16 }}>View source</motion.a>}
+            </AnimatePresence>
+          </div>
         </div>
+        <ProjectPreview current={current}/>
       </motion.div>
     </section>
   );

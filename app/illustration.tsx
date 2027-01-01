@@ -64,9 +64,9 @@ export function Desk() {
         <path d="M53 197q0 19 16 21-15 2-19 19-1-17-14-21 14 0 17-19Z"/>
         <path d="M488 68l1 17m-9-9 18 1M355 179l-1 12m-6-6 12 1"/>
       </g>
-      <g stroke="#1675eb" strokeWidth="4.5" fill="none">
+      <g stroke="var(--accent)" strokeWidth="4.5" fill="none">
         <path d="M42 133l-22-4m24-12L24 99m34 7-6-22M501 251l12-18m1 27 20-7"/>
-        <motion.path whileHover={{rotate: 90}} d="M465 147q1 21 22 24-21 3-24 25-2-21-22-25 20-3 24-24Z" fill="#1675eb"/>
+        <motion.path whileHover={{rotate: 90}} d="M465 147q1 21 22 24-21 3-24 25-2-21-22-25 20-3 24-24Z" fill="var(--accent)"/>
       </g>
     </motion.svg>
   );
@@ -96,7 +96,7 @@ export function Cat({ nap = false }: { nap?: boolean }) {
         <use href="#hr-back"/>
       </motion.g>
       <use href="#hr-rest"/>
-      <g stroke="#1675eb" strokeWidth="2.8" strokeLinejoin="round" strokeLinecap="round" fill="none">
+      <g stroke="var(--accent)" strokeWidth="2.8" strokeLinejoin="round" strokeLinecap="round" fill="none">
         {["M31 61h8l-8 9h8", "M43 42h12L43 55h12"].map((d, i) => (
           <motion.path key={d} d={d}
             whileInView={still ? undefined : { y: [0, -5, 0], opacity: [1, .42, 1] }}

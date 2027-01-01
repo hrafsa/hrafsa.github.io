@@ -33,4 +33,12 @@ export const projects = [
     alt: "Meowdoku screen capture, device connection and solving controls",
     width: 1150, height: 720,
   },
+  {
+    title: "Tray2FA",
+    description: "A Windows app that keeps passwords and 2FA codes on your device, one click from the system tray.",
+    url: "https://github.com/hrafsa/tray2fa",
+    image: "/images/tray2fa.png",
+    alt: "Tray2FA in light and dark mode showing sample accounts and one-time codes",
+    width: 1728, height: 1080,
+  },
 ];
